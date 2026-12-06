@@ -1,0 +1,27 @@
+PBI Button Slicer and Legend in one:  no need for a legend in the chart because the button slicer holds the legend formatting.
+
+1.  Create a new measure
+2. Lab Colour = 
+VAR _Lab=SELECTEDVALUE(SM[LAB])
+VAR _Result= SWITCH
+     (
+    _Lab,
+    "Whareroa", "#FF000",
+    "Eltham", "#2198C4",
+    "Kapuni", "#8EC8E8",
+    "Kauri", "#76b82b",
+    "Lichfield", "#27751e",
+    "Longburn", "#808080",
+    "Pahiatua", "#028f81",
+    "Te Awamutu", "#FFC844",
+    "#E9f1ee"
+)
+RETURN
+_Result
+
+3. Create a button slicer with the categorical value (in this case, Lab)
+4. Format the slicer:  Format -> Callout -> Value and select the fx for colour
+5. Format style = Field Value and select your new measure
+6.  Use the SAME measure in a chart/table etc
+7. In a bar chart (for example) select format -> columns - > colour and select the fx for conditional colours.  
+8. Format style = Field Value and select the new measure
